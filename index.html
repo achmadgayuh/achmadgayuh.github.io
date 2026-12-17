@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#131D1F">
+  <meta name="description" content="Achmad Gayuh — Software developer and researcher focused on systems engineering, Rust, and clean architecture.">
+  <title>Achmad Gayuh | Portfolio</title>
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Achmad Gayuh | Portfolio">
+  <meta property="og:description" content="Achmad Gayuh — Software developer and researcher focused on systems engineering, Rust, and clean architecture.">
+  <meta property="og:url" content="https://achmadgayuh.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131D1F'/%3E%3Cpath d='M3 3h9M3 3v9' stroke='%2314ffff' stroke-width='2.5' fill='none'/%3E%3Cpath d='M29 29h-9M29 29v-9' stroke='%23ff0054' stroke-width='2.5' fill='none'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23D8E0E3'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // After a refresh, always start at the top (and drop any #section from the URL).
+    (function () {
+      var nav = performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo(0, 0);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#" class="brand">Achmad Gayuh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <p class="location">East Java, Indonesia</p>
+        <h1>Achmad Gayuh</h1>
+        <p class="tagline">I am not Iron Man; I just fix broken configs and pretend it was part of the plan.</p>
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="mailto:achmadgayuh@protonmail.com" class="btn btn-ghost">Send an email</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/profile.webp" alt="Portrait of Achmad Gayuh" width="240" height="240">
+      </figure>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <article class="card">
+        <h3 class="card-title">
+          <span>Caltrust</span>
+          <span class="badge">v0.2.0</span>
+        </h3>
+        <p class="card-text">
+          A fast command-line calculator written in Rust with zero dependencies. It uses a custom recursive descent parser that handles operator precedence, right-associative exponents, unary signs, parentheses, and scientific notation, and it can read expressions from standard input.
+        </p>
+
+        <div class="terminal" role="region" tabindex="0" aria-label="Caltrust CLI usage example">
+          <pre><code><span class="prompt">$</span> caltrust 2 ^ 3 ^ 2
+<span class="output">512</span>
+<span class="prompt">$</span> echo "25000 * 3" | caltrust
+<span class="output">75000</span></code></pre>
+        </div>
+
+        <ul class="tags" aria-label="Technologies and license">
+          <li>Rust</li>
+          <li>CLI</li>
+          <li>Recursive descent parser</li>
+          <li>Zero dependencies</li>
+          <li>MIT License</li>
+        </ul>
+
+        <div class="card-links">
+          <a href="https://github.com/achmadgayuh/Caltrust" target="_blank" rel="noopener noreferrer">Source code</a>
+          <a href="https://github.com/achmadgayuh/Caltrust/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title">About</h2>
+      <div class="about">
+        <div class="about-text">
+          <p>
+            I'm a detail-oriented software developer and researcher interested in how technology, engineering, and economic systems intersect. Most of my time goes into research, learning new things, and brainstorming, and I like to understand a topic thoroughly before I build on it.
+          </p>
+          <p>
+            I prefer building software from first principles, focusing on performance, clean architecture, and understanding how tools work under the hood rather than relying on heavy abstractions. Caltrust is a good example: a calculator with a hand-written parser and no external dependencies.
+          </p>
+          <p>
+            Beyond software, I enjoy tinkering with electronics, microcontrollers, and self-hosted homelab infrastructure. Science and economics are constant sources of curiosity for me, and I like looking for the ideas that connect them to technology.
+          </p>
+          <p>
+            My daily workflow runs on Arch Linux with Hyprland. I keep my configuration under version control so I can rebuild it quickly, and I continuously refine my environment until every detail feels intentional and efficient. I'm also exploring AI-assisted workflows to see how they change the way I learn and build.
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Core Interests</dt>
+            <dd>
+              <ul>
+                <li>Systems Engineering</li>
+                <li>CLI</li>
+                <li>Parser Tooling</li>
+                <li>Science</li>
+                <li>Economics</li>
+                <li>Hardware</li>
+                <li>Electronics</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Currently Exploring</dt>
+            <dd>
+              <ul>
+                <li>Rust</li>
+                <li>Homelab</li>
+                <li>Microcontrollers</li>
+                <li>Arch Linux</li>
+                <li>Hyprland</li>
+                <li>AI-Assisted Workflows</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="contact-text">Have a question or an idea you'd like to talk through? Send me a message.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:achmadgayuh@protonmail.com">achmadgayuh@protonmail.com</a></li>
+        <li><a href="https://github.com/achmadgayuh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/achmad-gayuh-543389438" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://x.com/achmadgyh" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.instagram.com/achmadgyh" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="copyright">© 2026 Achmad Gayuh</p>
+    </div>
+  </footer>
+</body>
+</html>
