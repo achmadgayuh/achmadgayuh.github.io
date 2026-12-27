@@ -33,7 +33,7 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a href="#" class="brand">Achmad Gayuh</a>
+      <a href="#" class="brand" aria-label="Achmad Gayuh — Back to top"><img src="assets/profile.webp" alt="Achmad Gayuh" width="34" height="34"></a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
@@ -45,17 +45,13 @@
   <main id="main" class="wrap">
     <section class="hero" aria-label="Introduction">
       <div>
-        <p class="location">East Java, Indonesia</p>
         <h1>Achmad Gayuh</h1>
-        <p class="tagline">You know who I am.</p>
+        <p class="tagline">You know who I am—turning perfectly fine afternoon plans into low-level debugging sessions because a default setting felt slightly suboptimal.</p>
         <div class="actions">
           <a href="#projects" class="btn btn-primary">View projects</a>
           <a href="mailto:achmadgayuh@protonmail.com" class="btn btn-ghost">Send an email</a>
         </div>
       </div>
-      <figure class="portrait">
-        <img src="assets/profile.webp" alt="Portrait of Achmad Gayuh" width="240" height="240">
-      </figure>
     </section>
 
     <section id="projects" class="section">
@@ -132,7 +128,7 @@
             Beyond software, I experiment with electronics, microcontrollers, and self-hosted homelab infrastructure. Studying science and economics shapes how I think about trade-offs, incentives, and resilience in technical system design.
           </p>
           <p>
-            My daily workstation runs on Arch Linux and Hyprland, managed entirely through version control for full reproducibility. From writing native C++ Wayland plugins like AGE-HyprPlugin to integrating local AI-assisted workflows, I continuously refine my environment for speed and precision.
+            Based in East Java, Indonesia, my daily workstation runs on Arch Linux and Hyprland, managed through version control for full reproducibility. From writing native C++ Wayland plugins like AGE-HyprPlugin to integrating local AI-assisted workflows, I continuously refine my environment for speed and precision.
           </p>
         </div>
 
@@ -181,5 +177,33 @@
       <p class="copyright">© 2026 Achmad Gayuh</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // Scroll reveal observer
+    var revealTargets = document.querySelectorAll('.section-title, .card, .about-text p, .facts > div, .site-footer .wrap > *');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      revealTargets.forEach(function (el, idx) {
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', ((idx % 4) * 70) + 'ms');
+        observer.observe(el);
+      });
+    }
+  </script>
 </body>
 </html>
