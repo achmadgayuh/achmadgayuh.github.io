@@ -348,6 +348,10 @@ a:hover {
   background: var(--hairline);
 }
 
+.card + .card {
+  margin-top: 1.5rem;
+}
+
 .card {
   position: relative;
   padding: 1.75rem;
