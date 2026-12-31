@@ -17,9 +17,9 @@ home = [
   { label = "Contact", href = "#contact" },
 ]
 subpage = [
-  { label = "Home", href = "index.html" },
+  { label = "Home", href = "/" },
   { label = "Now", href = "now.html" },
-  { label = "Projects", href = "index.html#projects" },
+  { label = "Projects", href = "/#projects" },
   { label = "Contact", href = "#contact" },
 ]
 
