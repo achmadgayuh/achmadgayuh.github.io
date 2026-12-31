@@ -33,9 +33,18 @@
   <header class="site-header">
     <div class="wrap">
       <a href="{{BRAND_HREF}}" class="brand" aria-label="{{BRAND_LABEL}}"><img src="assets/profile.webp" alt="Achmad Gayuh" width="34" height="34"></a>
+      <div class="nav-menu" id="nav-menu">
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
       <nav class="site-nav" aria-label="Primary">
 {{NAV_LINKS}}
       </nav>
+    </div>
     </div>
   </header>
 
@@ -86,6 +95,26 @@
         el.classList.add('reveal');
         el.style.setProperty('--reveal-delay', ((idx % 4) * 70) + 'ms');
         observer.observe(el);
+      });
+    }
+  </script>
+  <script>
+    const navMenu = document.getElementById("nav-menu");
+    const navToggle = navMenu?.querySelector(".nav-toggle");
+    if (navMenu && navToggle) {
+      const setOpen = (state) => {
+        navMenu.classList.toggle("is-open", state);
+        navToggle.setAttribute("aria-expanded", String(state));
+      };
+      navToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!navMenu.classList.contains("is-open"));
+      });
+      navMenu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => setOpen(false))
+      );
+      document.addEventListener("click", (e) => {
+        if (!navMenu.contains(e.target)) setOpen(false);
       });
     }
   </script>

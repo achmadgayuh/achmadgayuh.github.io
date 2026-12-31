@@ -25,6 +25,11 @@ def inline_md(text: str) -> str:
     return s
 
 
+def sort_by_length(items: list[str]) -> list[str]:
+    """Sort tags/pills from longest to shortest for a clean reverse-staircase wrap."""
+    return sorted(items, key=len, reverse=True)
+
+
 def render_nav(nav_items: list[dict], active_href: str) -> str:
     links = []
     for item in nav_items:
@@ -50,7 +55,8 @@ def render_terminal(lines: list[dict]) -> str:
 def render_projects(projects: list[dict]) -> str:
     cards = []
     for proj in projects:
-        tags = "\n".join(f"          <li>{esc(t)}</li>" for t in proj.get("tags", []))
+        sorted_tags = sort_by_length(proj.get("tags", []))
+        tags = "\n".join(f"          <li>{esc(t)}</li>" for t in sorted_tags)
         links = "\n".join(
             f'          <a href="{esc(l["url"])}" target="_blank" rel="noopener noreferrer">{esc(l["label"])}</a>'
             for l in proj.get("links", [])
@@ -153,30 +159,48 @@ def apply_vars(template: str, mapping: dict[str, str]) -> str:
     out = template
     for key, val in mapping.items():
         out = out.replace(f"{{{{{key}}}}}", val)
+    leftover = re.findall(r"\{\{[A-Z0-9_]+\}\}", out)
+    if leftover:
+        raise ValueError(f"Unreplaced template variables: {', '.join(set(leftover))}")
     return out
 
 
-def build() -> None:
-    site = tomllib.loads((CONTENT_DIR / "site.toml").read_text(encoding="utf-8"))
-    projects_data = tomllib.loads((CONTENT_DIR / "projects.toml").read_text(encoding="utf-8"))
-    now_data = tomllib.loads((CONTENT_DIR / "now.toml").read_text(encoding="utf-8"))
+def load_toml(filename: str) -> dict:
+    return tomllib.loads((CONTENT_DIR / filename).read_text(encoding="utf-8"))
 
-    base_tpl = (TEMPLATE_DIR / "base.html").read_text(encoding="utf-8")
-    index_tpl = (TEMPLATE_DIR / "index.html").read_text(encoding="utf-8")
-    now_tpl = (TEMPLATE_DIR / "now.html").read_text(encoding="utf-8")
-    notfound_tpl = (TEMPLATE_DIR / "404.html").read_text(encoding="utf-8")
+
+def load_tpl(filename: str) -> str:
+    return (TEMPLATE_DIR / filename).read_text(encoding="utf-8")
+
+
+def build() -> None:
+    site = load_toml("site.toml")
+    projects_data = load_toml("projects.toml")
+    now_data = load_toml("now.toml")
+
+    base_tpl = load_tpl("base.html")
+    index_tpl = load_tpl("index.html")
+    now_tpl = load_tpl("now.html")
+    notfound_tpl = load_tpl("404.html")
 
     about_paragraphs, about_facts = render_about(site["about"])
     contact_links = render_contact(site["contact"])
 
     aegis = site["aegis"]
     aegis_paragraphs = "\n".join(
-        f'        <p class="card-text" style="margin-top: 0.75rem;">\n          {inline_md(para)}\n        </p>'
+        f'        <p class="card-text">\n          {inline_md(para)}\n        </p>'
         for para in aegis.get("paragraphs", [])
     )
     aegis_traits = "\n".join(
-        f"          <li>{esc(t)}</li>" for t in aegis.get("traits", [])
+        f"          <li>{esc(t)}</li>" for t in sort_by_length(aegis.get("traits", []))
     )
+
+    shared_meta = {
+        "BRAND_HREF": "/",
+        "CONTACT_TEXT": esc(site["contact"]["text"]),
+        "CONTACT_LINKS": contact_links,
+        "COPYRIGHT": esc(site["meta"]["copyright"]),
+    }
 
     # 1. Build index.html
     now_highlights = "\n".join(
@@ -204,16 +228,13 @@ def build() -> None:
     index_html = apply_vars(
         base_tpl,
         {
+            **shared_meta,
             "PAGE_TITLE": esc(site["meta"]["title"]),
             "META_DESCRIPTION": esc(site["meta"]["description"]),
             "CANONICAL_URL": esc(site["meta"]["url"]),
-            "BRAND_HREF": "/",
             "BRAND_LABEL": esc(f'{site["hero"]["title"]} — Back to top'),
             "NAV_LINKS": render_nav(site["nav"]["home"], ""),
             "MAIN_CONTENT": index_main,
-            "CONTACT_TEXT": esc(site["contact"]["text"]),
-            "CONTACT_LINKS": contact_links,
-            "COPYRIGHT": esc(site["meta"]["copyright"]),
         },
     )
     (ROOT / "index.html").write_text(index_html, encoding="utf-8")
@@ -231,16 +252,13 @@ def build() -> None:
     now_html = apply_vars(
         base_tpl,
         {
+            **shared_meta,
             "PAGE_TITLE": esc(f'Now | {site["hero"]["title"]}'),
             "META_DESCRIPTION": esc(now_data["description"]),
             "CANONICAL_URL": esc(f'{site["meta"]["url"].rstrip("/")}/now.html'),
-            "BRAND_HREF": "/",
             "BRAND_LABEL": esc(f'{site["hero"]["title"]} — Home'),
             "NAV_LINKS": render_nav(site["nav"]["subpage"], "now.html"),
             "MAIN_CONTENT": now_main,
-            "CONTACT_TEXT": esc(site["contact"]["text"]),
-            "CONTACT_LINKS": contact_links,
-            "COPYRIGHT": esc(site["meta"]["copyright"]),
         },
     )
     (ROOT / "now.html").write_text(now_html, encoding="utf-8")
@@ -249,16 +267,13 @@ def build() -> None:
     notfound_html = apply_vars(
         base_tpl,
         {
+            **shared_meta,
             "PAGE_TITLE": esc(f'Page not found | {site["hero"]["title"]}'),
             "META_DESCRIPTION": esc("Page not found."),
             "CANONICAL_URL": esc(site["meta"]["url"]),
-            "BRAND_HREF": "/",
             "BRAND_LABEL": esc(f'{site["hero"]["title"]} — Home'),
             "NAV_LINKS": render_nav(site["nav"]["subpage"], ""),
             "MAIN_CONTENT": notfound_tpl,
-            "CONTACT_TEXT": esc(site["contact"]["text"]),
-            "CONTACT_LINKS": contact_links,
-            "COPYRIGHT": esc(site["meta"]["copyright"]),
         },
     )
     (ROOT / "404.html").write_text(notfound_html, encoding="utf-8")

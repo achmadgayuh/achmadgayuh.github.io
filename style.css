@@ -154,6 +154,21 @@ a:hover {
   color: var(--bg);
 }
 
+/* ---------- UI Label Cursor Discipline ---------- */
+.hero h1,
+.section-title,
+.card-title,
+.site-footer h2,
+.notfound-code,
+.status-pill,
+.badge,
+.tags li,
+.facts dt,
+.copyright {
+  cursor: default;
+  user-select: none;
+}
+
 /* ---------- Header & Navigation ---------- */
 .site-header {
   position: sticky;
@@ -176,6 +191,7 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
+  line-height: 0;
   text-decoration: none;
 }
 
@@ -197,10 +213,14 @@ a:hover {
 
 .site-nav {
   display: flex;
+  align-items: center;
   gap: 1.5rem;
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
   color: var(--muted);
   font-size: 0.95rem;
   text-decoration: none;
@@ -210,6 +230,11 @@ a:hover {
 .site-nav a:hover {
   color: var(--accent);
   text-shadow: 0 0 12px rgba(20, 255, 255, 0.45);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 /* ---------- Hero & Buttons ---------- */
@@ -224,6 +249,28 @@ a:hover {
     linear-gradient(var(--accent-2), var(--accent-2)) bottom right / 22px 2px no-repeat,
     linear-gradient(var(--accent-2), var(--accent-2)) bottom right / 2px 22px no-repeat,
     linear-gradient(135deg, rgba(20, 255, 255, 0.03), transparent 60%);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
 }
 
 .hero h1 {
@@ -263,12 +310,15 @@ a:hover {
 }
 
 .btn {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: fit-content;
   padding: 0.7rem 1.35rem;
   border: 1px solid transparent;
   border-radius: var(--radius);
   font-weight: 500;
+  text-align: center;
   text-decoration: none;
   transition:
     background-color 0.2s ease,
@@ -309,7 +359,6 @@ a:hover {
   box-shadow: 0 0 18px rgba(255, 0, 84, 0.28);
   transform: translateY(-1px);
 }
-
 
 .hero-sublink {
   margin-top: 1.15rem;
@@ -454,6 +503,10 @@ a:hover {
   color: var(--muted);
 }
 
+.card-text + .card-text {
+  margin-top: 0.75rem;
+}
+
 .terminal {
   margin: 1.25rem 0;
   padding: 1rem 1.25rem;
@@ -466,10 +519,9 @@ a:hover {
   line-height: 1.7;
 }
 
-.terminal,
 .terminal pre,
 .terminal code {
-  font-family: var(--font-mono);
+  font-family: inherit;
 }
 
 .terminal .prompt {
@@ -517,6 +569,33 @@ a:hover {
   text-shadow: 0 0 12px rgba(255, 0, 84, 0.45);
 }
 
+.now-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.now-list li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.now-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.now-list strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
 /* ---------- About ---------- */
 .about {
   display: flex;
@@ -545,7 +624,7 @@ a:hover {
 }
 
 .facts dt {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -558,20 +637,21 @@ a:hover {
   font-weight: 500;
 }
 
-.facts dd ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+.facts ul {
+  display: block;
+  line-height: 1.8;
 }
 
-.facts dd li {
-  padding: 0.22rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.875rem;
-  line-height: 1.4;
+.facts ul li {
+  display: inline;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.facts ul li:not(:last-child)::after {
+  content: ", ";
+  color: var(--muted);
+  opacity: 0.55;
 }
 
 /* ---------- Contact & Footer ---------- */
@@ -622,78 +702,7 @@ a:hover {
   color: var(--accent-2-text);
 }
 
-/* ---------- Active Nav & Personal Status ---------- */
-.site-nav a[aria-current="page"] {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 1.25rem;
-  padding: 0.28rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-}
-
-.now-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.75rem;
-  color: var(--muted);
-}
-
-.now-list li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.now-list li::before {
-  content: "›";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-weight: 600;
-}
-
-.now-list strong {
-  color: var(--text);
-  font-weight: 500;
-}
-
-
-/* ---------- UI Label Cursor Discipline ---------- */
-.hero h1,
-.section-title,
-.card-title,
-.site-footer h2,
-.notfound-code,
-.status-pill,
-.badge,
-.tags li,
-.facts dt,
-.copyright {
-  cursor: default;
-  user-select: none;
-}
-
-/* ---------- Editorial Paragraph Justification (Desktop/Tablet) ---------- */
+/* ---------- Responsive Rules ---------- */
 @media (min-width: 721px) {
   .tagline,
   .card-text,
@@ -701,33 +710,32 @@ a:hover {
   .about-text p,
   .now-list,
   .now-list li {
-    max-width: 100% !important;
+    max-width: 100%;
     width: 100%;
     text-align: justify;
     hyphens: none;
     -webkit-hyphens: none;
   }
+
+  .facts ul {
+    text-align: justify;
+  }
 }
 
 @media (max-width: 720px) {
   .actions {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    gap: 0.65rem !important;
+    gap: 0.65rem;
     width: 100%;
   }
 
   .actions .btn-primary {
-    flex: 1 1 100% !important;
-    width: 100% !important;
-    justify-content: center;
+    flex: 1 1 100%;
+    width: 100%;
   }
 
   .actions .btn-ghost {
-    flex: 1 1 calc(50% - 0.35rem) !important;
-    width: auto !important;
-    justify-content: center;
+    flex: 1 1 calc(50% - 0.35rem);
+    width: auto;
     white-space: nowrap;
     font-size: 0.84rem;
     padding-left: 0.5rem;
@@ -735,63 +743,94 @@ a:hover {
   }
 }
 
-/* ---------- Clean Inline Text Facts ---------- */
-.facts ul {
-  display: block !important;
-  margin-top: 0.4rem;
-  line-height: 1.8;
+/* ---------- Hybrid Navigation (Inline Desktop, Pop-up Mobile) ---------- */
+.nav-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.facts ul li {
-  display: inline !important;
-  padding: 0 !important;
-  border: none !important;
-  background: none !important;
-  border-radius: 0 !important;
-  font-family: var(--font-sans) !important;
-  font-size: 0.95rem;
-  color: var(--muted);
+.nav-toggle {
+  display: none;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
 }
 
-.facts ul li:not(:last-child)::after {
-  content: ", ";
-  color: var(--muted);
-  opacity: 0.55;
-}
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 0 10px rgba(20, 255, 255, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
 
-@media (min-width: 721px) {
-  .facts ul {
-    text-align: justify;
+  .nav-toggle:hover,
+  .nav-menu.is-open .nav-toggle {
+    border-color: var(--accent-2);
+    color: var(--accent-2);
+    box-shadow: 0 0 14px rgba(255, 0, 84, 0.35);
+  }
+
+  .nav-menu .site-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    right: 0;
+    z-index: 50;
+    min-width: 145px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    padding: 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    animation: hudPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-menu.is-open .site-nav {
+    display: flex;
+  }
+
+  .nav-menu .site-nav a {
+    padding: 0.5rem 0.7rem;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text);
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.18s ease,
+      text-shadow 0.2s ease;
+  }
+
+  .nav-menu .site-nav a:hover,
+  .nav-menu .site-nav a:active,
+  .nav-menu .site-nav a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateX(4px);
+    text-shadow: 0 0 10px rgba(20, 255, 255, 0.45);
   }
 }
 
-/* ---------- Header & Nav Vertical Alignment ---------- */
-.site-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
-}
-
-.actions .btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+@keyframes hudPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Achmad Gayuh">
   <meta property="og:description" content="Achmad Gayuh — Personal site and portfolio. Focused on systems engineering, science, markets, and local-first tools.">
-  <meta property="og:url" content="https://github.io">
+  <meta property="og:url" content="https://achmadgayuh.github.io">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131D1F'/%3E%3Cpath d='M3 3h9M3 3v9' stroke='%2314ffff' stroke-width='2.5' fill='none'/%3E%3Cpath d='M29 29h-9M29 29v-9' stroke='%23ff0054' stroke-width='2.5' fill='none'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23D8E0E3'%3EG%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,12 +33,21 @@
   <header class="site-header">
     <div class="wrap">
       <a href="/" class="brand" aria-label="Achmad Gayuh — Back to top"><img src="assets/profile.webp" alt="Achmad Gayuh" width="34" height="34"></a>
+      <div class="nav-menu" id="nav-menu">
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
       <nav class="site-nav" aria-label="Primary">
         <a href="#aegis">AEGIS</a>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+    </div>
     </div>
   </header>
 
@@ -90,13 +99,13 @@
         <p class="card-text" style="color: var(--text); font-weight: 500; margin-bottom: 0.85rem;">
           My local-first personal assistant—built from scratch to live quietly on my own hardware rather than a distant cloud.
         </p>
-        <p class="card-text" style="margin-top: 0.75rem;">
+        <p class="card-text">
           I designed <strong>AEGIS</strong> to be a steady, dependable presence across my daily terminal workflow. Instead of acting like a stateless chat box, she keeps track of ongoing projects, monitors system health, recalls past notes, and stays oriented around what I am actually working on.
         </p>
-        <p class="card-text" style="margin-top: 0.75rem;">
+        <p class="card-text">
           She has a calm, direct temperament: concise when things are running smoothly, strict whenever an action touches critical files or system boundaries, and shaped around how I actually think and work—whether untangling a broken config late at night or sanity-checking an idea before writing code.
         </p>
-        <p class="card-text" style="margin-top: 0.75rem;">
+        <p class="card-text">
           Under the hood, she runs on a hybrid <strong>Rust + Python</strong> architecture engineered to fit comfortably inside an <strong>8 GB RAM</strong> ceiling. A native <strong>Rust</strong> core handles fast file I/O, backups, and multi-step rollbacks, while <strong>Python</strong> orchestrates a local <strong>3B</strong> model via <strong>Ollama</strong>, long-term <strong>SQLite FTS5</strong> memory, an async web crawler, and a three-zone <strong>AST/TTY security gatekeeper</strong> that enforces safety deterministically rather than trusting model prompts.
         </p>
         <ul class="tags" style="margin-top: 1.25rem; margin-bottom: 0;" aria-label="AEGIS traits">
@@ -125,10 +134,10 @@
 <span class="output">75000</span></code></pre>
         </div>
         <ul class="tags" aria-label="Technologies and license">
-          <li>Rust CLI</li>
-          <li>Zero dependencies</li>
           <li>Recursive descent parser</li>
+          <li>Zero dependencies</li>
           <li>MIT License</li>
+          <li>Rust CLI</li>
         </ul>
 
         <div class="card-links">
@@ -150,9 +159,9 @@
 <span class="prompt">$</span> hyprpm enable AGE-Corners &amp;&amp; hyprpm reload</code></pre>
         </div>
         <ul class="tags" aria-label="Technologies and license">
-          <li>C++26</li>
-          <li>Hyprland Plugin</li>
           <li>Wayland · BSD-3-Clause</li>
+          <li>Hyprland Plugin</li>
+          <li>C++26</li>
         </ul>
 
         <div class="card-links">
@@ -227,10 +236,10 @@
       <p class="contact-text">Have a question, project idea, or a technical or market topic to discuss? Feel free to reach out.</p>
       <ul class="contact-links">
         <li><a href="mailto:achmadgayuh@protonmail.com">achmadgayuh@protonmail.com</a></li>
-        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a></li>
-        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://github.com/achmadgayuh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/achmad-gayuh-543389438" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://x.com/achmadgyh" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://instagram.com/acmadgyh" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       </ul>
       <p class="copyright">© 2026 Achmad Gayuh</p>
     </div>
@@ -268,6 +277,26 @@
         el.classList.add('reveal');
         el.style.setProperty('--reveal-delay', ((idx % 4) * 70) + 'ms');
         observer.observe(el);
+      });
+    }
+  </script>
+  <script>
+    const navMenu = document.getElementById("nav-menu");
+    const navToggle = navMenu?.querySelector(".nav-toggle");
+    if (navMenu && navToggle) {
+      const setOpen = (state) => {
+        navMenu.classList.toggle("is-open", state);
+        navToggle.setAttribute("aria-expanded", String(state));
+      };
+      navToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!navMenu.classList.contains("is-open"));
+      });
+      navMenu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => setOpen(false))
+      );
+      document.addEventListener("click", (e) => {
+        if (!navMenu.contains(e.target)) setOpen(false);
       });
     }
   </script>

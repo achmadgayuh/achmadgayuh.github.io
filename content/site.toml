@@ -1,7 +1,7 @@
 [meta]
 title = "Achmad Gayuh"
 description = "Achmad Gayuh — Personal site and portfolio. Focused on systems engineering, science, markets, and local-first tools."
-url = "https://github.io"
+url = "https://achmadgayuh.github.io"
 copyright = "© 2026 Achmad Gayuh"
 
 [hero]
@@ -82,8 +82,8 @@ email = "achmadgayuh@protonmail.com"
 text = "Have a question, project idea, or a technical or market topic to discuss? Feel free to reach out."
 links = [
   { label = "achmadgayuh@protonmail.com", url = "mailto:achmadgayuh@protonmail.com" },
-  { label = "GitHub", url = "https://github.com" },
-  { label = "LinkedIn", url = "https://linkedin.com" },
-  { label = "X", url = "https://x.com" },
-  { label = "Instagram", url = "https://instagram.com" },
+  { label = "GitHub", url = "https://github.com/achmadgayuh" },
+  { label = "LinkedIn", url = "https://www.linkedin.com/in/achmad-gayuh-543389438" },
+  { label = "X", url = "https://x.com/achmadgyh" },
+  { label = "Instagram", url = "https://instagram.com/acmadgyh" },
 ]
