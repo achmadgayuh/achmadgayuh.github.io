@@ -11,16 +11,16 @@ tagline = "Turning quiet afternoons into low-level debugging sessions because a 
 
 [nav]
 home = [
-  { label = "AEGIS", href = "#aegis" },
-  { label = "Projects", href = "#projects" },
-  { label = "About", href = "#about" },
-  { label = "Contact", href = "#contact" },
+  { label = "AEGIS", href = "AEGIS" },
+  { label = "Projects", href = "Projects" },
+  { label = "About", href = "About" },
+  { label = "Contact", href = "Contact" },
 ]
 subpage = [
   { label = "Home", href = "/" },
   { label = "Now", href = "now.html" },
-  { label = "Projects", href = "/#projects" },
-  { label = "Contact", href = "#contact" },
+  { label = "Projects", href = "/Projects" },
+  { label = "Contact", href = "Contact" },
 ]
 
 [aegis]
@@ -85,5 +85,5 @@ links = [
   { label = "GitHub", url = "https://github.com/achmadgayuh" },
   { label = "LinkedIn", url = "https://www.linkedin.com/in/achmad-gayuh-543389438" },
   { label = "X", url = "https://x.com/achmadgyh" },
-  { label = "Instagram", url = "https://instagram.com/acmadgyh" },
+  { label = "Instagram", url = "https://instagram.com/achmadgyh" },
 ]
