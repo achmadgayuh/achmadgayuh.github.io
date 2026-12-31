@@ -207,11 +207,12 @@ a:hover {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .brand:hover img {
   border-color: var(--accent-2);
+  box-shadow: 0 0 14px rgba(255, 0, 84, 0.35);
 }
 
 .site-nav {
@@ -793,14 +794,15 @@ a:hover {
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--accent);
-    transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, transform 0.15s ease;
   }
 
   .nav-toggle:hover,
   .nav-menu.is-open .nav-toggle {
     border-color: var(--accent-2);
     color: var(--accent-2);
-    }
+    box-shadow: 0 0 14px rgba(255, 0, 84, 0.35);
+  }
 
   .nav-menu .site-nav {
     display: none;
@@ -940,4 +942,59 @@ a:hover .btn-arrow,
 .contact-links a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* ---------- About Box Cursor Spotlight & Reticle ---------- */
+.facts > div {
+  position: relative;
+  overflow: visible;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.facts > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(20, 255, 255, 0.07),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.facts > div::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.015);
+  filter: drop-shadow(0 0 6px rgba(20, 255, 255, 0.35));
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 14px no-repeat;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.facts > div:hover {
+  border-color: transparent;
+}
+
+.facts > div:hover::before {
+  opacity: 1;
+}
+
+.facts > div:hover::after {
+  opacity: 1;
+  transform: scale(1);
 }
