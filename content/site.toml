@@ -5,22 +5,22 @@ url = "https://achmadgayuh.github.io"
 copyright = "© 2026 Achmad Gayuh"
 
 [hero]
-status = "East Java, Indonesia"
+status = "Open for projects"
 title = "Achmad Gayuh"
 tagline = "Turning quiet afternoons into low-level debugging sessions because a default setting felt slightly suboptimal—after all, true perfection requires a few deliberate flaws, mostly the ones I introduce myself."
 
 [nav]
 home = [
-  { label = "AEGIS", href = "AEGIS" },
-  { label = "Projects", href = "Projects" },
-  { label = "About", href = "About" },
-  { label = "Contact", href = "Contact" },
+  { label = "AEGIS", href = "#aegis" },
+  { label = "Projects", href = "#projects" },
+  { label = "About", href = "#about" },
+  { label = "Contact", href = "#contact" },
 ]
 subpage = [
   { label = "Home", href = "/" },
-  { label = "Now", href = "now.html" },
-  { label = "Projects", href = "/Projects" },
-  { label = "Contact", href = "Contact" },
+  { label = "Now", href = "/now" },
+  { label = "Projects", href = "/#projects" },
+  { label = "Contact", href = "#contact" },
 ]
 
 [aegis]
@@ -68,18 +68,36 @@ items = [
   "Self-Hosted Nodes",
   "Embedded Systems",
   "Compilers & Parsers",
-  "Arch Linux",
-  "Hyprland",
-  "Wayland",
-  "Local AI",
-  "Python",
-  "C++26",
-  "Rust",
+  "Arch Linux & Hyprland",
+  "Wayland & C++26",
+  "Local-First AI",
+  "Rust & Python",
+  "Research Automation",
+  "Frugal DevOps",
 ]
+
+[work]
+title = "Work With Me"
+intro = "I specialize in **frugal engineering**—squeezing maximum performance out of constrained hardware and finding smart, low-cost or free alternatives before spending a cent on bloated cloud stacks. Pairing AI-accelerated execution with first-principles systems thinking, I build clean, deterministic tools that keep your operational overhead near zero."
+
+[[work.offer]]
+name = "Systems, AI & Research Automation"
+badge = "Per-Project · Lean Builds"
+summary = "End-to-end development of fast CLI utilities (**Rust**, **C++**, **Python**), automated research and scraping pipelines (**Bash** & **Python**), and private **local-first AI** workflows (**SQLite FTS5**, deterministic **AST/TTY** guardrails). Engineered to run smoothly on modest hardware without recurring API or SaaS subscriptions."
+
+[[work.offer]]
+name = "Frugal Web & Startup DevOps"
+badge = "Infrastructure · Low-Cost Ops"
+summary = "Lean, resilient infrastructure for business websites and early-stage startups. I maximize free tiers, lightweight static architectures, and stripped-down Linux VPS nodes—handling automated **CI/CD**, domain/SSL setup, backups, and monitoring so you get reliable production uptime without inflated cloud bills."
+
+[[work.offer]]
+name = "Architecture & Cost-Efficiency Advisory"
+badge = "Consulting · Systems & Ops"
+summary = "Practical sessions to audit over-engineered setups, eliminate unnecessary recurring software costs, and design simpler, deterministic workflows. Ideal for founders and teams looking for a pragmatic second opinion to get more done with fewer resources."
 
 [contact]
 email = "achmadgayuh@protonmail.com"
-text = "Have a question, project idea, or a technical or market topic to discuss? Feel free to reach out."
+text = "Want to automate a research workflow, launch a lean web stack without bloated hosting bills, or get a pragmatic second opinion on your setup? Send an email with your context—I respond directly."
 links = [
   { label = "achmadgayuh@protonmail.com", url = "mailto:achmadgayuh@protonmail.com" },
   { label = "GitHub", url = "https://github.com/achmadgayuh" },

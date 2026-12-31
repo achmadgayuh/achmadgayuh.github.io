@@ -1,18 +1,19 @@
     <section class="hero" aria-label="Introduction">
       <div>
-        <div class="status-pill">
+        <a class="status-pill" href="#work">
           <span class="status-dot" aria-hidden="true"></span>
           <span>{{STATUS_TEXT}}</span>
-        </div>
+          <span class="status-arrow" aria-hidden="true">→</span>
+        </a>
         <h1>{{HERO_TITLE}}</h1>
         <p class="tagline">{{HERO_TAGLINE}}</p>
         <div class="actions">
-          <a href="now.html" class="btn btn-primary">What I'm doing now →</a>
+          <a href="/now" class="btn btn-primary">What I'm doing now <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a href="#aegis" class="btn btn-ghost">Meet AEGIS</a>
           <a href="#projects" class="btn btn-ghost">View projects</a>
         </div>
         <p class="hero-sublink">
-          <a href="mailto:{{EMAIL}}">Send an email →</a>
+          <a href="mailto:{{EMAIL}}">Send an email <span class="btn-arrow" aria-hidden="true">→</span></a>
         </p>
       </div>
     </section>
@@ -28,7 +29,7 @@
 {{NOW_HIGHLIGHTS}}
         </ul>
         <div class="card-links" style="margin-top: 1.25rem;">
-          <a href="now.html">Read full /now page →</a>
+          <a href="/now">Read full /now page <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
     </section>
@@ -67,4 +68,12 @@
 {{ABOUT_FACTS}}
         </dl>
       </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-title">{{WORK_TITLE}}</h2>
+      <div class="about-text" style="margin-bottom: 1.75rem;">
+        <p>{{WORK_INTRO}}</p>
+      </div>
+{{WORK_HTML}}
     </section>

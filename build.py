@@ -52,6 +52,22 @@ def render_terminal(lines: list[dict]) -> str:
     return "\n".join(rendered)
 
 
+
+def render_work(work: dict) -> str:
+    cards = []
+    for offer in work.get("offer", []):
+        cards.append(
+            f'      <article class="card">\n'
+            f'        <h3 class="card-title">\n'
+            f'          <span>{esc(offer["name"])}</span>\n'
+            f'          <span class="badge">{esc(offer["badge"])}</span>\n'
+            f'        </h3>\n'
+            f'        <p class="card-text">{inline_md(offer["summary"])}</p>\n'
+            f'      </article>'
+        )
+    return "\n\n".join(cards)
+
+
 def render_projects(projects: list[dict]) -> str:
     cards = []
     for proj in projects:
@@ -140,7 +156,6 @@ def render_about(about: dict) -> tuple[str, str]:
         )
     return paragraphs, "\n".join(facts)
 
-
 def render_contact(contact: dict) -> str:
     items = []
     for link in contact.get("links", []):
@@ -223,6 +238,9 @@ def build() -> None:
             "PROJECTS_HTML": render_projects(projects_data["project"]),
             "ABOUT_PARAGRAPHS": about_paragraphs,
             "ABOUT_FACTS": about_facts,
+            "WORK_TITLE": esc(site["work"]["title"]),
+            "WORK_INTRO": inline_md(site["work"]["intro"]),
+            "WORK_HTML": render_work(site["work"]),
         },
     )
     index_html = apply_vars(
@@ -255,13 +273,17 @@ def build() -> None:
             **shared_meta,
             "PAGE_TITLE": esc(f'Now | {site["hero"]["title"]}'),
             "META_DESCRIPTION": esc(now_data["description"]),
-            "CANONICAL_URL": esc(f'{site["meta"]["url"].rstrip("/")}/now.html'),
+            "CANONICAL_URL": esc(f'{site["meta"]["url"].rstrip("/")}/now'),
             "BRAND_LABEL": esc(f'{site["hero"]["title"]} — Home'),
-            "NAV_LINKS": render_nav(site["nav"]["subpage"], "now.html"),
+            "NAV_LINKS": render_nav(site["nav"]["subpage"], "/now"),
             "MAIN_CONTENT": now_main,
         },
     )
-    (ROOT / "now.html").write_text(now_html, encoding="utf-8")
+    now_dir = ROOT / "now"
+    now_dir.mkdir(exist_ok=True)
+    (now_dir / "index.html").write_text(now_html, encoding="utf-8")
+    if (ROOT / "now.html").exists():
+        (ROOT / "now.html").unlink()
 
     # 3. Build 404.html
     notfound_html = apply_vars(
@@ -278,7 +300,7 @@ def build() -> None:
     )
     (ROOT / "404.html").write_text(notfound_html, encoding="utf-8")
 
-    print("Built: index.html, now.html, 404.html")
+    print("Built: index.html, now/index.html, 404.html")
 
 
 if __name__ == "__main__":
