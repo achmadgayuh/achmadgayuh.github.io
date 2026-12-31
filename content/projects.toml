@@ -1,0 +1,50 @@
+[[project]]
+name = "Caltrust"
+version = "v0.2.0"
+description = "A fast command-line calculator written in Rust with zero dependencies. It uses a custom recursive descent parser that handles operator precedence, right-associative exponents, unary signs, parentheses, and scientific notation, and it can read expressions from standard input."
+terminal_label = "Caltrust CLI usage example"
+tags = ["Rust CLI", "Zero dependencies", "Recursive descent parser", "MIT License"]
+
+[[project.terminal]]
+type = "cmd"
+text = "caltrust 2 ^ 3 ^ 2"
+
+[[project.terminal]]
+type = "out"
+text = "512"
+
+[[project.terminal]]
+type = "cmd"
+text = 'echo "25000 * 3" | caltrust'
+
+[[project.terminal]]
+type = "out"
+text = "75000"
+
+[[project.links]]
+label = "Source code"
+url = "https://github.com/achmadgayuh/Caltrust"
+
+[[project.links]]
+label = "Releases"
+url = "https://github.com/achmadgayuh/Caltrust/releases"
+
+
+[[project]]
+name = "AGE-HyprPlugin"
+version = "v0.1.0"
+description = "A collection of custom Hyprland window decoration plugins written in modern C++. Includes **AGE-Corners**, which draws targeting-reticle corner brackets outside window borders with spawn and focus flash animations, stepped soft glow halos, and optional connecting edge lines."
+terminal_label = "AGE-HyprPlugin installation via hyprpm"
+tags = ["C++26", "Hyprland Plugin", "Wayland · BSD-3-Clause"]
+
+[[project.terminal]]
+type = "cmd"
+text = "hyprpm add https://github.com/achmadgayuh/AGE-HyprPlugin"
+
+[[project.terminal]]
+type = "cmd"
+text = "hyprpm enable AGE-Corners && hyprpm reload"
+
+[[project.links]]
+label = "Source code"
+url = "https://github.com/achmadgayuh/AGE-HyprPlugin"

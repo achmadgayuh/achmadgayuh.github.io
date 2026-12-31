@@ -1,0 +1,89 @@
+[meta]
+title = "Achmad Gayuh"
+description = "Achmad Gayuh — Personal site and portfolio. Focused on systems engineering, science, markets, and local-first tools."
+url = "https://github.io"
+copyright = "© 2026 Achmad Gayuh"
+
+[hero]
+status = "East Java, Indonesia"
+title = "Achmad Gayuh"
+tagline = "Turning quiet afternoons into low-level debugging sessions because a default setting felt slightly suboptimal—after all, true perfection requires a few deliberate flaws, mostly the ones I introduce myself."
+
+[nav]
+home = [
+  { label = "AEGIS", href = "#aegis" },
+  { label = "Projects", href = "#projects" },
+  { label = "About", href = "#about" },
+  { label = "Contact", href = "#contact" },
+]
+subpage = [
+  { label = "Home", href = "index.html" },
+  { label = "Now", href = "now.html" },
+  { label = "Projects", href = "index.html#projects" },
+  { label = "Contact", href = "#contact" },
+]
+
+[aegis]
+name = "AEGIS"
+badge = "Personal Assistant · Private"
+lead = "My local-first personal assistant—built from scratch to live quietly on my own hardware rather than a distant cloud."
+paragraphs = [
+  "I designed **AEGIS** to be a steady, dependable presence across my daily terminal workflow. Instead of acting like a stateless chat box, she keeps track of ongoing projects, monitors system health, recalls past notes, and stays oriented around what I am actually working on.",
+  "She has a calm, direct temperament: concise when things are running smoothly, strict whenever an action touches critical files or system boundaries, and shaped around how I actually think and work—whether untangling a broken config late at night or sanity-checking an idea before writing code.",
+  "Under the hood, she runs on a hybrid **Rust + Python** architecture engineered to fit comfortably inside an **8 GB RAM** ceiling. A native **Rust** core handles fast file I/O, backups, and multi-step rollbacks, while **Python** orchestrates a local **3B** model via **Ollama**, long-term **SQLite FTS5** memory, an async web crawler, and a three-zone **AST/TTY security gatekeeper** that enforces safety deterministically rather than trusting model prompts.",
+]
+traits = [
+  "Deterministic Guardrails",
+  "Local-First Terminal AI",
+  "Rust + Python",
+]
+
+[about]
+paragraphs = [
+  "I enjoy understanding how complex systems behave under the hood—whether tracing a Linux kernel path, reading balance sheets, or studying market structure. Science sets the standard for finding root causes; engineering gives me the tools to test them.",
+  "In software, I value determinism, small footprints, and clear architecture over heavy abstraction layers. **Caltrust** reflects that habit: a fast CLI calculator in Rust with a hand-written parser and zero external crates.",
+  "Away from the keyboard, I spend time with electronics, robotics, mechanical builds, and turning spare hardware into self-hosted nodes. In parallel, I study business, macroeconomics, equities, and crypto/blockchain as practical laboratories of incentives and trade-offs.",
+  "I occasionally read classic thinkers and philosophers to sharpen how I frame problems—though I avoid calling myself a philosophy person. Based in East Java, Indonesia, my daily machine runs Arch Linux and Hyprland, tracked in Git so any experiment is one revert away.",
+]
+
+[[about.facts]]
+label = "Core Interests"
+items = [
+  "Systems Engineering",
+  "Software Architecture",
+  "Electronics & Robotics",
+  "Mechanics & Science",
+  "Crypto & Blockchain",
+  "Business & Equities",
+  "Macroeconomics",
+  "First Principles",
+  "Control Systems",
+  "Applied Physics",
+]
+
+[[about.facts]]
+label = "Currently Exploring"
+items = [
+  "Market Microstructure",
+  "Self-Hosted Nodes",
+  "Embedded Systems",
+  "Compilers & Parsers",
+  "Arch Linux",
+  "Hyprland",
+  "Wayland",
+  "Local AI",
+  "Python",
+  "C++26",
+  "Rust",
+]
+
+[contact]
+email = "achmadgayuh@protonmail.com"
+text = "Have a question, project idea, or a technical or market topic to discuss? Feel free to reach out."
+links = [
+  { label = "achmadgayuh@protonmail.com", url = "mailto:achmadgayuh@protonmail.com" },
+  { label = "GitHub", url = "https://github.com" },
+  { label = "LinkedIn", url = "https://linkedin.com" },
+  { label = "X", url = "https://x.com" },
+  { label = "Instagram", url = "https://instagram.com" },
+]

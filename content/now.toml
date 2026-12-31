@@ -1,0 +1,35 @@
+description = "What Achmad Gayuh is currently building, researching, and debugging."
+updated = "December 2026"
+location = "East Java, Indonesia"
+intro = "A live snapshot of what currently occupies my terminal, workbench, and reading queue—inspired by the /now page movement."
+highlights = [
+"AEGIS (Private Local AI): Building an autonomous terminal assistant (Rust core + Python agent + SQLite FTS5) engineered to run locally under 8 GB of RAM.",
+"Reproducible Arch ISO (archiso): Packaging my declarative ThinkPad T14 Arch + Hyprland workstation into a self-contained bootable image.",
+"Hardware & Headless Nodes: Wiring electronics/robotics prototypes and turning a retired smartphone into a 24/7 SSH node via battery bypass.",
+]
+[[section]]
+title = "Systems, AI & Low-Level Tooling"
+badge = "Active"
+summary = "Building fast, deterministic software that respects hardware limits."
+items = [
+"AEGIS Personal Assistant: Designing a hybrid Rust + Python terminal assistant with AST/TTY security guardrails, zero-VLM screen parsing, and persistent FTS5 memory—without needing cloud APIs or heavy GPUs.",
+"Personal Arch Linux ISO: Connecting a custom archiso profile to a zero-dependency Python deployment CLI and offline AES-256 rescue archives.",
+"C++26 & Rust Tooling: Refining frame-timed animations in AGE-HyprPlugin and mapping daily-ergonomic upgrades for Caltrust.",
+]
+[[section]]
+title = "Hardware, Electronics & Mechanics"
+badge = "Workbench"
+summary = "Getting my hands dirty beyond the screen—circuits, sensors, and physical builds."
+items = [
+"Headless Smartphone Server: Bypassing a LiPo battery with a calibrated 4.1V DC-DC buck converter, unlocking via MediaTek BROM, and running stripped-down GSI Linux for 24/7 SSH tasks.",
+"Electronics, Robotics & Mechanical Tinkering: Experimenting with microcontrollers, sensors, actuators, and simple mechanical fixtures on an open-frame bench.",
+"Daily Driver: Lenovo ThinkPad T14 Gen 1 running Arch Linux, systemd-boot with LUKS encryption, Wayland/Hyprland, Kitty, and Neovim.",
+]
+[[section]]
+title = "Markets, Economics & Reading"
+badge = "Ongoing"
+summary = "Studying how incentives, capital, and ideas shape progress."
+items = [
+"Business, Equities & Crypto: Analyzing business fundamentals, macroeconomic policy, and blockchain/crypto mechanics with the same skepticism I apply to software architecture.",
+"Ideas Without the Label: Reading works by sharp thinkers and philosophers on rationality, systems, and human behavior—strictly as mental tools, never as an academic badge.",
+]

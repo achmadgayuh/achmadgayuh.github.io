@@ -4,20 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#131D1F">
-  <meta name="description" content="Achmad Gayuh — Independent researcher and systems builder focused on Rust, C++, Linux, and clean architecture.">
-  <title>Achmad Gayuh | Portfolio</title>
+  <meta name="description" content="Achmad Gayuh — Personal site and portfolio. Focused on systems engineering, science, markets, and local-first tools.">
+  <title>Achmad Gayuh</title>
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Achmad Gayuh | Portfolio">
-  <meta property="og:description" content="Achmad Gayuh — Independent researcher and systems builder focused on Rust, C++, Linux, and clean architecture.">
-  <meta property="og:url" content="https://achmadgayuh.github.io/">
+  <meta property="og:title" content="Achmad Gayuh">
+  <meta property="og:description" content="Achmad Gayuh — Personal site and portfolio. Focused on systems engineering, science, markets, and local-first tools.">
+  <meta property="og:url" content="https://github.io">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131D1F'/%3E%3Cpath d='M3 3h9M3 3v9' stroke='%2314ffff' stroke-width='2.5' fill='none'/%3E%3Cpath d='M29 29h-9M29 29v-9' stroke='%23ff0054' stroke-width='2.5' fill='none'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23D8E0E3'%3EG%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/SpaceGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
-    // After a refresh, always start at the top (and drop any #section from the URL).
     (function () {
       var nav = performance.getEntriesByType('navigation')[0];
       if (nav && nav.type === 'reload') {
@@ -33,8 +32,9 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a href="#" class="brand" aria-label="Achmad Gayuh — Back to top"><img src="assets/profile.webp" alt="Achmad Gayuh" width="34" height="34"></a>
+      <a href="index.html" class="brand" aria-label="Achmad Gayuh — Back to top"><img src="assets/profile.webp" alt="Achmad Gayuh" width="34" height="34"></a>
       <nav class="site-nav" aria-label="Primary">
+        <a href="#aegis">AEGIS</a>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -45,13 +45,66 @@
   <main id="main" class="wrap">
     <section class="hero" aria-label="Introduction">
       <div>
-        <h1>Achmad Gayuh</h1>
-        <p class="tagline">You know who I am—turning perfectly fine afternoon plans into low-level debugging sessions because a default setting felt slightly suboptimal.</p>
-        <div class="actions">
-          <a href="#projects" class="btn btn-primary">View projects</a>
-          <a href="mailto:achmadgayuh@protonmail.com" class="btn btn-ghost">Send an email</a>
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>East Java, Indonesia</span>
         </div>
+        <h1>Achmad Gayuh</h1>
+        <p class="tagline">Turning quiet afternoons into low-level debugging sessions because a default setting felt slightly suboptimal—after all, true perfection requires a few deliberate flaws, mostly the ones I introduce myself.</p>
+        <div class="actions">
+          <a href="now.html" class="btn btn-primary">What I'm doing now →</a>
+          <a href="#aegis" class="btn btn-ghost">Meet AEGIS</a>
+          <a href="#projects" class="btn btn-ghost">View projects</a>
+        </div>
+        <p class="hero-sublink">
+          <a href="mailto:achmadgayuh@protonmail.com">Send an email →</a>
+        </p>
       </div>
+    </section>
+
+    <section id="now" class="section">
+      <h2 class="section-title">Now</h2>
+      <article class="card">
+        <h3 class="card-title">
+          <span>Current Focus</span>
+          <span class="badge">December 2026</span>
+        </h3>
+        <ul class="now-list">
+          <li>AEGIS (Private Local AI): Building an autonomous terminal assistant (Rust core + Python agent + SQLite FTS5) engineered to run locally under 8 GB of RAM.</li>
+          <li>Reproducible Arch ISO (archiso): Packaging my declarative ThinkPad T14 Arch + Hyprland workstation into a self-contained bootable image.</li>
+          <li>Hardware &amp; Headless Nodes: Wiring electronics/robotics prototypes and turning a retired smartphone into a 24/7 SSH node via battery bypass.</li>
+        </ul>
+        <div class="card-links" style="margin-top: 1.25rem;">
+          <a href="now.html">Read full /now page →</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="aegis" class="section">
+      <h2 class="section-title">AEGIS</h2>
+      <article class="card">
+        <h3 class="card-title">
+          <span>AEGIS</span>
+          <span class="badge">Personal Assistant · Private</span>
+        </h3>
+        <p class="card-text" style="color: var(--text); font-weight: 500; margin-bottom: 0.85rem;">
+          My local-first personal assistant—built from scratch to live quietly on my own hardware rather than a distant cloud.
+        </p>
+        <p class="card-text" style="margin-top: 0.75rem;">
+          I designed <strong>AEGIS</strong> to be a steady, dependable presence across my daily terminal workflow. Instead of acting like a stateless chat box, she keeps track of ongoing projects, monitors system health, recalls past notes, and stays oriented around what I am actually working on.
+        </p>
+        <p class="card-text" style="margin-top: 0.75rem;">
+          She has a calm, direct temperament: concise when things are running smoothly, strict whenever an action touches critical files or system boundaries, and shaped around how I actually think and work—whether untangling a broken config late at night or sanity-checking an idea before writing code.
+        </p>
+        <p class="card-text" style="margin-top: 0.75rem;">
+          Under the hood, she runs on a hybrid <strong>Rust + Python</strong> architecture engineered to fit comfortably inside an <strong>8 GB RAM</strong> ceiling. A native <strong>Rust</strong> core handles fast file I/O, backups, and multi-step rollbacks, while <strong>Python</strong> orchestrates a local <strong>3B</strong> model via <strong>Ollama</strong>, long-term <strong>SQLite FTS5</strong> memory, an async web crawler, and a three-zone <strong>AST/TTY security gatekeeper</strong> that enforces safety deterministically rather than trusting model prompts.
+        </p>
+        <ul class="tags" style="margin-top: 1.25rem; margin-bottom: 0;" aria-label="AEGIS traits">
+          <li>Deterministic Guardrails</li>
+          <li>Local-First Terminal AI</li>
+          <li>Rust + Python</li>
+        </ul>
+      </article>
     </section>
 
     <section id="projects" class="section">
@@ -65,19 +118,16 @@
         <p class="card-text">
           A fast command-line calculator written in Rust with zero dependencies. It uses a custom recursive descent parser that handles operator precedence, right-associative exponents, unary signs, parentheses, and scientific notation, and it can read expressions from standard input.
         </p>
-
         <div class="terminal" role="region" tabindex="0" aria-label="Caltrust CLI usage example">
           <pre><code><span class="prompt">$</span> caltrust 2 ^ 3 ^ 2
 <span class="output">512</span>
-<span class="prompt">$</span> echo "25000 * 3" | caltrust
+<span class="prompt">$</span> echo &quot;25000 * 3&quot; | caltrust
 <span class="output">75000</span></code></pre>
         </div>
-
         <ul class="tags" aria-label="Technologies and license">
-          <li>Rust</li>
-          <li>CLI</li>
-          <li>Recursive descent parser</li>
+          <li>Rust CLI</li>
           <li>Zero dependencies</li>
+          <li>Recursive descent parser</li>
           <li>MIT License</li>
         </ul>
 
@@ -95,17 +145,14 @@
         <p class="card-text">
           A collection of custom Hyprland window decoration plugins written in modern C++. Includes <strong>AGE-Corners</strong>, which draws targeting-reticle corner brackets outside window borders with spawn and focus flash animations, stepped soft glow halos, and optional connecting edge lines.
         </p>
-
         <div class="terminal" role="region" tabindex="0" aria-label="AGE-HyprPlugin installation via hyprpm">
           <pre><code><span class="prompt">$</span> hyprpm add https://github.com/achmadgayuh/AGE-HyprPlugin
 <span class="prompt">$</span> hyprpm enable AGE-Corners &amp;&amp; hyprpm reload</code></pre>
         </div>
-
         <ul class="tags" aria-label="Technologies and license">
           <li>C++26</li>
           <li>Hyprland Plugin</li>
-          <li>Wayland</li>
-          <li>BSD-3-Clause License</li>
+          <li>Wayland · BSD-3-Clause</li>
         </ul>
 
         <div class="card-links">
@@ -119,16 +166,16 @@
       <div class="about">
         <div class="about-text">
           <p>
-            I work at the intersection of systems engineering, low-level tooling, and economic systems. My process starts with deep research and first-principles analysis—understanding how a problem behaves under the hood before designing or writing a single line of code.
+            I enjoy understanding how complex systems behave under the hood—whether tracing a Linux kernel path, reading balance sheets, or studying market structure. Science sets the standard for finding root causes; engineering gives me the tools to test them.
           </p>
           <p>
-            When building tools, I prioritize determinism, minimal overhead, and architectural clarity over heavy abstractions. Caltrust reflects this philosophy: a fast command-line calculator written in Rust with a hand-crafted recursive descent parser and zero external dependencies.
+            In software, I value determinism, small footprints, and clear architecture over heavy abstraction layers. <strong>Caltrust</strong> reflects that habit: a fast CLI calculator in Rust with a hand-written parser and zero external crates.
           </p>
           <p>
-            Beyond software, I experiment with electronics, microcontrollers, and self-hosted homelab infrastructure. Studying science and economics shapes how I think about trade-offs, incentives, and resilience in technical system design.
+            Away from the keyboard, I spend time with electronics, robotics, mechanical builds, and turning spare hardware into self-hosted nodes. In parallel, I study business, macroeconomics, equities, and crypto/blockchain as practical laboratories of incentives and trade-offs.
           </p>
           <p>
-            Based in East Java, Indonesia, my daily workstation runs on Arch Linux and Hyprland, managed through version control for full reproducibility. From writing native C++ Wayland plugins like AGE-HyprPlugin to integrating local AI-assisted workflows, I continuously refine my environment for speed and precision.
+            I occasionally read classic thinkers and philosophers to sharpen how I frame problems—though I avoid calling myself a philosophy person. Based in East Java, Indonesia, my daily machine runs Arch Linux and Hyprland, tracked in Git so any experiment is one revert away.
           </p>
         </div>
 
@@ -138,10 +185,15 @@
             <dd>
               <ul>
                 <li>Systems Engineering</li>
-                <li>Parser Tooling</li>
-                <li>Developer Tooling</li>
-                <li>Applied Economics</li>
-                <li>Electronics &amp; Hardware</li>
+                <li>Software Architecture</li>
+                <li>Electronics &amp; Robotics</li>
+                <li>Mechanics &amp; Science</li>
+                <li>Crypto &amp; Blockchain</li>
+                <li>Business &amp; Equities</li>
+                <li>Macroeconomics</li>
+                <li>First Principles</li>
+                <li>Control Systems</li>
+                <li>Applied Physics</li>
               </ul>
             </dd>
           </div>
@@ -149,44 +201,58 @@
             <dt>Currently Exploring</dt>
             <dd>
               <ul>
-                <li>Rust</li>
-                <li>C++</li>
-                <li>Python</li>
+                <li>Market Microstructure</li>
+                <li>Self-Hosted Nodes</li>
+                <li>Embedded Systems</li>
+                <li>Compilers &amp; Parsers</li>
+                <li>Arch Linux</li>
                 <li>Hyprland</li>
-                <li>Self-Hosted Infrastructure</li>
-                <li>Local LLM</li>
+                <li>Wayland</li>
+                <li>Local AI</li>
+                <li>Python</li>
+                <li>C++26</li>
+                <li>Rust</li>
               </ul>
             </dd>
           </div>
         </dl>
       </div>
     </section>
+
   </main>
 
   <footer id="contact" class="site-footer">
     <div class="wrap">
       <h2>Contact</h2>
-      <p class="contact-text">Have a question, project idea, or technical topic to discuss? Feel free to reach out.</p>
+      <p class="contact-text">Have a question, project idea, or a technical or market topic to discuss? Feel free to reach out.</p>
       <ul class="contact-links">
         <li><a href="mailto:achmadgayuh@protonmail.com">achmadgayuh@protonmail.com</a></li>
-        <li><a href="https://github.com/achmadgayuh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/achmad-gayuh-543389438" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://x.com/achmadgyh" target="_blank" rel="noopener noreferrer">X</a></li>
-        <li><a href="https://www.instagram.com/achmadgyh" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       </ul>
       <p class="copyright">© 2026 Achmad Gayuh</p>
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.card').forEach(function (card) {
-      card.addEventListener('pointermove', function (e) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+    document.querySelector('.brand').addEventListener('click', function (e) {
+      var isHome = location.pathname.endsWith('/') || location.pathname.endsWith('/index.html');
+      if (isHome) {
+        e.preventDefault();
+        history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.querySelectorAll('.hero h1, .card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var rect = el.getBoundingClientRect();
+        el.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        el.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
       });
     });
 
-    // Scroll reveal observer
     var revealTargets = document.querySelectorAll('.section-title, .card, .about-text p, .facts > div, .site-footer .wrap > *');
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
