@@ -1,8 +1,9 @@
 description = "What Achmad Gayuh is currently building, researching, and debugging."
-updated = "December 2026"
+updated = "January 2027"
 location = "East Java, Indonesia"
 intro = "A live snapshot of what currently occupies my terminal, workbench, and reading queue—inspired by the /now page movement."
 highlights = [
+"DL-OPUS (Audio Library Manager): Maintaining a Python CLI that enforces deterministic Artist/Album layouts, clean Vorbis tags, and 500x500 artwork audits.",
 "AEGIS (Private Local AI): Building an autonomous terminal assistant (Rust core + Python agent + SQLite FTS5) engineered to run locally under 8 GB of RAM.",
 "Reproducible Arch ISO (archiso): Packaging my declarative ThinkPad T14 Arch + Hyprland workstation into a self-contained bootable image.",
 "Hardware & Headless Nodes: Wiring electronics/robotics prototypes and turning a retired smartphone into a 24/7 SSH node via battery bypass.",
@@ -12,6 +13,7 @@ title = "Systems, AI & Low-Level Tooling"
 badge = "Active"
 summary = "Building fast, deterministic software that respects hardware limits."
 items = [
+"DL-OPUS & Media Hygiene: Shipping a Python manager for Opus libraries with read-only tag audits, parallel artwork fetching, and zero-overwrite path collision protection.",
 "AEGIS Personal Assistant: Designing a hybrid Rust + Python terminal assistant with AST/TTY security guardrails, zero-VLM screen parsing, and persistent FTS5 memory—without needing cloud APIs or heavy GPUs.",
 "Personal Arch Linux ISO: Connecting a custom archiso profile to a zero-dependency Python deployment CLI and offline AES-256 rescue archives.",
 "C++26 & Rust Tooling: Refining frame-timed animations in AGE-HyprPlugin and mapping daily-ergonomic upgrades for Caltrust.",

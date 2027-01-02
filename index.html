@@ -68,9 +68,10 @@
       <article class="card">
         <h3 class="card-title">
           <span>Current Focus</span>
-          <span class="badge">December 2026</span>
+          <span class="badge">January 2027</span>
         </h3>
         <ul class="now-list">
+          <li>DL-OPUS (Audio Library Manager): Maintaining a Python CLI that enforces deterministic Artist/Album layouts, clean Vorbis tags, and 500x500 artwork audits.</li>
           <li>AEGIS (Private Local AI): Building an autonomous terminal assistant (Rust core + Python agent + SQLite FTS5) engineered to run locally under 8 GB of RAM.</li>
           <li>Reproducible Arch ISO (archiso): Packaging my declarative ThinkPad T14 Arch + Hyprland workstation into a self-contained bootable image.</li>
           <li>Hardware &amp; Headless Nodes: Wiring electronics/robotics prototypes and turning a retired smartphone into a 24/7 SSH node via battery bypass.</li>
@@ -135,6 +136,33 @@
         <div class="card-links">
           <a href="https://github.com/achmadgayuh/Caltrust" target="_blank" rel="noopener noreferrer">Source code</a>
           <a href="https://github.com/achmadgayuh/Caltrust/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">
+          <span>DL-OPUS</span>
+          <span class="badge">v0.1.0</span>
+        </h3>
+        <p class="card-text">
+          An all-in-one Opus music library manager in Python built around deterministic Artist/Album folder layouts and clean metadata hygiene. It strips bloated container tags into essential Vorbis comments via mutagen, fetches and embeds official 500x500 YouTube Music artwork in parallel, and runs read-only library audits without modifying files.
+        </p>
+        <div class="terminal" role="region" tabindex="0" aria-label="DL-OPUS CLI workflow">
+          <pre><code><span class="prompt">$</span> dl-opus &quot;https://youtube.com...&quot;
+<span class="prompt">$</span> dl-opus cover ~/Music -j 4
+<span class="prompt">$</span> dl-opus audit -s ~/Music
+<span class="output">Scanned: 1029 | Passed: 1029 | Issues: 0</span></code></pre>
+        </div>
+        <ul class="tags" aria-label="Technologies and license">
+          <li>yt-dlp · mutagen</li>
+          <li>Vorbis &amp; Opus</li>
+          <li>MIT License</li>
+          <li>Python CLI</li>
+        </ul>
+
+        <div class="card-links">
+          <a href="https://github.com/achmadgayuh/DL-OPUS" target="_blank" rel="noopener noreferrer">Source code</a>
+          <a href="https://github.com/achmadgayuh/DL-OPUS/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         </div>
       </article>
 
@@ -262,7 +290,7 @@
         <li><a href="https://x.com/achmadgyh" target="_blank" rel="noopener noreferrer">X</a></li>
         <li><a href="https://instagram.com/achmadgyh" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       </ul>
-      <p class="copyright">© 2026 Achmad Gayuh</p>
+      <p class="copyright">© 2027 Achmad Gayuh</p>
     </div>
   </footer>
   

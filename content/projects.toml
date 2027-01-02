@@ -29,6 +29,36 @@ url = "https://github.com/achmadgayuh/Caltrust"
 label = "Releases"
 url = "https://github.com/achmadgayuh/Caltrust/releases"
 
+[[project]]
+name = "DL-OPUS"
+version = "v0.1.0"
+description = "An all-in-one Opus music library manager in Python built around deterministic Artist/Album folder layouts and clean metadata hygiene. It strips bloated container tags into essential Vorbis comments via mutagen, fetches and embeds official 500x500 YouTube Music artwork in parallel, and runs read-only library audits without modifying files."
+terminal_label = "DL-OPUS CLI workflow"
+tags = ["Python CLI", "Vorbis & Opus", "MIT License", "yt-dlp · mutagen"]
+
+[[project.terminal]]
+type = "cmd"
+text = "dl-opus \"https://youtube.com...\""
+
+[[project.terminal]]
+type = "cmd"
+text = "dl-opus cover ~/Music -j 4"
+
+[[project.terminal]]
+type = "cmd"
+text = "dl-opus audit -s ~/Music"
+
+[[project.terminal]]
+type = "out"
+text = "Scanned: 1029 | Passed: 1029 | Issues: 0"
+
+[[project.links]]
+label = "Source code"
+url = "https://github.com/achmadgayuh/DL-OPUS"
+
+[[project.links]]
+label = "Releases"
+url = "https://github.com/achmadgayuh/DL-OPUS/releases"
 
 [[project]]
 name = "AGE-HyprPlugin"
